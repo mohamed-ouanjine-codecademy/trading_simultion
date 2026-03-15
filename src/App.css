@@ -14,6 +14,17 @@
   display: flex;
   flex: 1;
   overflow: hidden;
+  flex-direction: row;
+}
+
+@media (max-width: 768px) {
+  .app__body {
+    flex-direction: column-reverse; /* Put inputs below main content on mobile */
+  }
+  
+  .app__content {
+    padding: var(--gap);
+  }
 }
 
 .app__main {

@@ -73,3 +73,30 @@
   letter-spacing: -0.3px;
   text-shadow: 0 0 30px currentColor;
 }
+
+@media (max-width: 768px) {
+  .stats-panel {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: var(--gap);
+    gap: var(--gap);
+  }
+
+  .stats-panel__label {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding-right: 0;
+    padding-bottom: var(--gap-sm);
+    width: 100%;
+  }
+
+  .stats-panel__items {
+    width: 100%;
+    justify-content: space-between;
+    gap: var(--gap);
+  }
+
+  .stats-panel__item-value {
+    font-size: 15px; /* Slightly smaller on mobile */
+  }
+}

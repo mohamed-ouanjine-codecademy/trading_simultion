@@ -124,3 +124,23 @@
   border: 1px solid var(--red-border);
   text-shadow: 0 0 10px currentColor;
 }
+
+@media (max-width: 768px) {
+  .mc-stats {
+    gap: var(--gap);
+    padding: var(--gap);
+  }
+  
+  .mc-stat-item {
+    min-width: 45%; /* Allow two per row on mobile */
+  }
+
+  .mc-dist__seg {
+    min-width: auto; /* Let text determine width or compress */
+    font-size: 11px;
+  }
+  
+  .mc-chart__container {
+    height: 300px; /* Slightly shorter chart on mobile */
+  }
+}

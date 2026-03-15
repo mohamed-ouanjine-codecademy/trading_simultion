@@ -1,7 +1,7 @@
 /* ── Input Panel (Sidebar) ──────────────────────────── */
 
 .input-panel {
-  width: 270px;
+  width: 270px; /* Fixed width on desktop */
   flex-shrink: 0;
   padding: var(--gap) var(--gap) var(--gap-lg);
   overflow-y: auto;
@@ -13,6 +13,19 @@
   gap: 18px;
   border-right: 1px solid var(--border);
   position: relative;
+}
+
+@media (max-width: 768px) {
+  .input-panel {
+    width: 100%; /* Full width on mobile */
+    border-right: none;
+    border-top: 1px solid var(--border);
+    max-height: 40vh; /* Don't let it take the entire screen on mobile */
+  }
+
+  .input-panel::after {
+    display: none; /* Hide right glow on mobile */
+  }
 }
 
 /* Right edge glow */
