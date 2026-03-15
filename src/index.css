@@ -1,0 +1,184 @@
+/* ── CSS Reset & Design Tokens ─────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Backgrounds */
+  --bg: #060610;
+  --bg-gradient: linear-gradient(140deg, #060610 0%, #0b0b1a 40%, #0a0f1e 100%);
+  --surface: rgba(14, 14, 28, 0.75);
+  --surface-solid: #0e0e1c;
+  --surface-2: rgba(20, 20, 38, 0.6);
+  --surface-3: rgba(26, 26, 50, 0.4);
+  --border: rgba(40, 40, 80, 0.4);
+  --border-light: rgba(60, 60, 110, 0.35);
+  --border-glow: rgba(68, 138, 255, 0.15);
+
+  /* Text */
+  --text: #e8e8f0;
+  --text-secondary: #a0a0c0;
+  --text-muted: #6a6a90;
+  --text-dim: #404060;
+
+  /* Accent */
+  --green: #00e676;
+  --green-soft: #00c864;
+  --green-bg: rgba(0, 230, 118, 0.08);
+  --green-bg-strong: rgba(0, 230, 118, 0.15);
+  --green-border: rgba(0, 230, 118, 0.3);
+  --green-glow: 0 0 20px rgba(0, 230, 118, 0.15);
+
+  --red: #ff1744;
+  --red-soft: #e0143a;
+  --red-bg: rgba(255, 23, 68, 0.08);
+  --red-bg-strong: rgba(255, 23, 68, 0.15);
+  --red-border: rgba(255, 23, 68, 0.3);
+  --red-glow: 0 0 20px rgba(255, 23, 68, 0.15);
+
+  --yellow: #ffca28;
+  --yellow-bg: rgba(255, 202, 40, 0.08);
+  --yellow-border: rgba(255, 202, 40, 0.3);
+
+  --blue: #448aff;
+  --blue-soft: #5c9aff;
+  --blue-bg: rgba(68, 138, 255, 0.1);
+  --blue-border: rgba(68, 138, 255, 0.3);
+  --blue-glow: 0 0 24px rgba(68, 138, 255, 0.2);
+
+  --cyan: #18ffff;
+
+  /* Fonts */
+  --font-mono: 'IBM Plex Mono', 'Consolas', 'Courier New', monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing */
+  --gap: 16px;
+  --gap-sm: 8px;
+  --gap-xs: 4px;
+  --gap-lg: 24px;
+  --gap-xl: 32px;
+
+  /* Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+}
+
+/* Subtle animated grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(68, 138, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(68, 138, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Scrollbar ──────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ── Selection ──────────────────────────────────────── */
+
+::selection {
+  background: rgba(68, 138, 255, 0.35);
+  color: #fff;
+}
+
+/* ── Utility ────────────────────────────────────────── */
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.green  { color: var(--green); }
+.red    { color: var(--red); }
+.yellow { color: var(--yellow); }
+.muted  { color: var(--text-muted); }
+
+/* ── Shared Card ────────────────────────────────────── */
+
+.card {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+  border-color: var(--border-light);
+}
+
+/* ── Animations ─────────────────────────────────────── */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.animate-in {
+  animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}

@@ -1,0 +1,51 @@
+/* ── Tab Bar ─────────────────────────────────────────── */
+
+.tab-bar {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(14, 14, 28, 0.6) 0%, rgba(10, 10, 22, 0.4) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.tab-bar__tab {
+  padding: 12px 24px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+}
+
+.tab-bar__tab:hover {
+  color: var(--text-secondary);
+  background: var(--surface-3);
+}
+
+.tab-bar__tab--active {
+  color: var(--text);
+  border-bottom-color: var(--blue);
+  background: var(--surface-2);
+  text-shadow: 0 0 20px rgba(68, 138, 255, 0.3);
+}
+
+/* Active tab glow */
+.tab-bar__tab--active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: var(--blue);
+  filter: blur(4px);
+}
