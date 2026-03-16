@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { getScenarioTable } from '../engine/simulation.js';
+import StreakCalculator from './StreakCalculator.jsx';
 import './ScenarioTable.css';
 
 export default function ScenarioTable({ config }) {
@@ -118,6 +119,9 @@ export default function ScenarioTable({ config }) {
           <span className="red">■ Loss</span>
         </div>
       </div>
+
+      {/* Streak Calculator Appended Here */}
+      <StreakCalculator scenarioRows={rows} />
     </div>
   );
 }
